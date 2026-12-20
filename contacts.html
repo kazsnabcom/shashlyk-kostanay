@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Кәуап | Шашлык — Мужская кухня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html" class="active-page">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Контакты и доставка</h2>
+  <p class="section-subtitle">Доставка по г. Костанай и самовывоз</p>
+
+  <div class="grid-3">
+    <div class="card-box">
+      <h3>📍 Наш адрес</h3>
+      <p>г. Костанай, ул. Алтынсарина, 134<br>(здание «Дары леса», 2 этаж)</p>
+    </div>
+    <div class="card-box">
+      <h3>📞 Заказ в WhatsApp</h3>
+      <p>+7 705 391 65 55</p>
+      <a href="https://wa.me" target="_blank" class="contact-link">Написать в WhatsApp</a>
+    </div>
+    <div class="card-box">
+      <h3>📸 Мы в Instagram</h3>
+      <p><strong>@shashlyk_kostanay</strong><br>Актуальные акции, новинки и фотоотчёты.</p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button class="close-modal" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
+    <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
