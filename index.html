@@ -4,7 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Главная — Кәуап | Шашлык — Мужская кухня</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=8">
+  <style>
+    .hero-banner {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(15, 11, 9, 0.72), rgba(20, 16, 14, 0.88)), url('hero-bg.jpg') center/cover no-repeat;
+      border-bottom: 2px solid var(--gold);
+    }
+    .hero-banner .hero-badge {
+      display: inline-block;
+      background-color: var(--fire);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    .hero-banner h1 {
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+      text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.9);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-banner p {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-size: 1.15rem;
+      color: #fff;
+      text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.9);
+    }
+    @media (max-width: 768px) {
+      .hero-banner { padding: 70px 15px; }
+      .hero-banner h1 { font-size: 2rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -31,7 +70,7 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero-banner">
     <div class="hero-badge">Вкусно • Сытно • По-мужски!</div>
     <h1>Сочный шашлык и крафтовые мясные деликатесы</h1>
     <p>Натуральные колбасы, домашние полуфабрикаты ручной лепки, тушёнка, копчёности и горячий шашлык на углях в Костанае.</p>
@@ -48,7 +87,7 @@
   </section>
 </main>
 
-<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай. Ежедневно с 10:00 до 22:00.</footer>
 
 <div class="modal" id="cart-modal">
   <div class="modal-content">
@@ -62,7 +101,7 @@
   </div>
 </div>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
