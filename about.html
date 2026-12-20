@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — Кәуап | Шашлык — Мужская кухня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html" class="active-page">О нас</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">О нашей кухне</h2>
+  <p class="section-subtitle">Качество • Натуральность • Отличный вкус</p>
+
+  <div class="grid-3">
+    <div class="card-box">
+      <h3>100% Натуральное мясо</h3>
+      <p>Используем отборную говядину, конину, свинину, курицу и дичь (косуля). Никакой сои, крахмала и искусственных усилителей вкуса.</p>
+    </div>
+    <div class="card-box">
+      <h3>Ручная работа и крафт</h3>
+      <p>Лепим манты, пельмени и голубцы вручную. Коптим деликатесы на натуральной древесной щепе и готовим тушёнку по классическим рецептам.</p>
+    </div>
+    <div class="card-box">
+      <h3>Изготовление из вашего сырья</h3>
+      <p>Принимаем заказы на производство полукопчёных и варёных колбас, купат для жарки и копчение из вашего мяса (свинина, курица, говядина, конина, дичь).</p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button class="close-modal" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
+    <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
