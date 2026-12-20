@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Кәуап | Шашлык — Мужская кухня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="catalog.html" class="active-page">Каталог</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Каталог продукции</h2>
+  <p class="section-subtitle">Выберите категорию, чтобы отфильтровать товары</p>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">Все товары</button>
+    <button class="filter-btn" onclick="filterProducts('shashlik',this)">Шашлык и сеты</button>
+    <button class="filter-btn" onclick="filterProducts('sausage',this)">Колбасы и купаты</button>
+    <button class="filter-btn" onclick="filterProducts('smoked',this)">Копчёности</button>
+    <button class="filter-btn" onclick="filterProducts('semi',this)">Полуфабрикаты (1 кг)</button>
+    <button class="filter-btn" onclick="filterProducts('stew',this)">Тушёнка</button>
+  </div>
+
+  <div class="catalog-grid" id="catalog-grid"></div>
+</main>
+
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button class="close-modal" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
+    <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
