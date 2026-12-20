@@ -1,4 +1,4 @@
-var products = new Array(
+var products = [
   {id:1, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Сет «Классический» (на 4 персоны)', desc:'Свинина короткое ребро (450 г), свинина мякоть (450 г), куриное филе в беконе (330 г), курица голень/бедро (450 г), овощи на гриле (400 г), шампиньоны на гриле (200 г), лепешка тандырная (1 шт.), соус красный/белый (200 г), лучок маринованный (150 г)', price:16000},
   {id:2, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Сет «Куриный» (на 3-4 чел.)', desc:'Филе куриное в беконе (330 г), бедрышки (450 г), голени (450 г), овощи на гриле (450 г), шампиньоны на гриле (200 г), лепешка тандырная (1 шт.), соус красный/белый (200 г), лучок маринованный (150 г)', price:13000},
   {id:3, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Шашлык Шея / свинина', desc:'Сочная свиная шея на углях, порция 450 г', price:3500},
@@ -36,7 +36,7 @@ var products = new Array(
   {id:35, hit:false, cat:'stew', catName:'Тушёнка', title:'Тушёнка из Говядины', desc:'100% натуральное мясо и специи, банка', price:2800},
   {id:36, hit:false, cat:'stew', catName:'Тушёнка', title:'Тушёнка из Свинины', desc:'Сытная домашняя тушёнка, банка', price:2200},
   {id:37, hit:false, cat:'stew', catName:'Тушёнка', title:'Фрикадельки в томатном соусе', desc:'Готовое блюдо в банке', price:1500}
-);
+];
 
 var cart = JSON.parse(localStorage.getItem('shashlyk_cart') || '[]');
 
@@ -87,7 +87,7 @@ function addToCart(id) {
 }
 
 function removeFromCart(id) {
-  var next = new Array();
+  var next = [];
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].id !== id) next.push(cart[i]);
   }
@@ -134,9 +134,9 @@ function sendWhatsAppOrder() {
     total += item.price * item.qty;
   }
   text += '\nИтого: ' + total + ' тг';
-  window.open('https://wa.me' + encodeURIComponent(text), '_blank');
+  var phone = '77053916555';
+  window.open('https://whatsapp.com' + phone + '&text=' + encodeURIComponent(text), '_blank');
 }
 
 document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('catalog-grid')) renderProducts('all', 'catalog-grid');
-  if (document.getElementById('hits-grid')) renderProducts('hits', 'hits-grid');
