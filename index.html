@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кәуап | Шашлык — Мужская кухня | Костанай</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #14100e;
+            --bg-card: #1f1916;
+            --bg-wood: #2a211c;
+            --gold: #f5b942;
+            --gold-hover: #ffca5c;
+            --fire: #d9431e;
+            --text-light: #f4efe6;
+            --text-muted: #b5a99a;
+            --border-craft: #4a3a2f;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 50% 0%, #2e1d14 0%, #14100e 70%);
+        }
+        h1, h2, h3, .brand-font { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        header {
+            background-color: rgba(20, 16, 14, 0.95);
+            border-bottom: 2px solid var(--gold);
+            position: sticky; top: 0; z-index: 1000; padding: 10px 20px;
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; background-color: #000; }
+        .logo-text { color: var(--gold); font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
+        .logo-sub { display: block; font-size: 0.75rem; color: var(--text-light); letter-spacing: 2px; }
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        nav a:hover { color: var(--gold); }
+        .cart-btn {
+            background-color: var(--fire); color: #fff; border: none; padding: 10px 18px;
+            border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+        }
+        .cart-btn:hover { background-color: #b83212; }
+        .hero {
+            text-align: center; padding: 80px 20px;
+            background: linear-gradient(rgba(15, 11, 9, 0.8), rgba(20, 16, 14, 0.95)), url('https://unsplash.com') center/cover;
+            border-bottom: 1px solid var(--border-craft);
+        }
+        .hero-badge {
+            display: inline-block; background-color: var(--fire); color: #fff; padding: 5px 15px;
+            border-radius: 4px; font-weight: 700; font-size: 0.85rem; margin-bottom: 15px; text-transform: uppercase;
+        }
+        .hero h1 { font-size: 3rem; color: var(--gold); margin-bottom: 15px; text-shadow: 2px 4px 10px rgba(0,0,0,0.8); }
+        .hero p { max-width: 700px; margin: 0 auto 30px; font-size: 1.1rem; color: var(--text-light); }
+        .btn-main {
+            display: inline-block; background-color: var(--gold); color: #14100e; padding: 15px 32px;
+            font-weight: 700; text-decoration: none; border-radius: 6px; font-size: 1.05rem; text-transform: uppercase;
+        }
+        .btn-main:hover { background-color: var(--gold-hover); }
+        section { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { text-align: center; font-size: 2.3rem; color: var(--gold); margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .about-card {
+            background-color: var(--bg-card); border: 1px solid var(--border-craft); padding: 25px;
+            border-radius: 10px; border-top: 4px solid var(--gold);
+        }
+        .about-card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.3rem; }
+        .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 35px; }
+        .filter-btn {
+            background-color: var(--bg-card); color: var(--text-light); border: 1px solid var(--border-craft);
+            padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 600;
+        }
+        .filter-btn.active, .filter-btn:hover { background-color: var(--gold); color: #14100e; border-color: var(--gold); }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+        .product-card {
+            background-color: var(--bg-card); border: 1px solid var(--border-craft); border-radius: 10px;
+            padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-card:hover { border-color: var(--gold); }
+        .product-cat { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+        .product-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+        .product-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-craft); padding-top: 12px; }
+        .product-price { font-family: 'Oswald', sans-serif; font-size: 1.35rem; color: var(--gold); font-weight: 700; }
+        .add-btn {
+            background-color: var(--bg-wood); color: var(--gold); border: 1px solid var(--gold);
+            padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600;
+        }
+        .add-btn:hover { background-color: var(--gold); color: #14100e; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+        .gallery-item { background-color: var(--bg-card); border: 1px solid var(--border-craft); border-radius: 10px; overflow: hidden; position: relative; height: 240px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 15px; font-weight: 600; color: var(--gold); }
+        .contacts-box {
+            background-color: var(--bg-card); border: 2px solid var(--border-craft); border-radius: 12px;
+            padding: 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+        }
+        .contact-item h3 { color: var(--gold); margin-bottom: 10px; }
+        .contact-link {
+            display: inline-block; margin-top: 10px; color: #fff; background-color: #25D366;
+            padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 700;
+        }
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background-color: var(--bg-card); border: 2px solid var(--gold); border-radius: 12px;
+            max-width: 500px; width: 100%; padding: 25px; max-height: 85vh; overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-craft); padding-bottom: 12px; margin-bottom: 15px; }
+        .close-modal { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-craft); }
+        .whatsapp-order-btn {
+            width: 100%; background-color: #25D366; color: #fff; border: none; padding: 14px;
+            border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-top: 20px;
+        }
+        footer { text-align: center; padding: 25px; border-top: 1px solid var(--border-craft); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.1rem; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#home" class="logo-box">
+            <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.src='https://flaticon.com'">
+            <div>
+                <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+                <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#gallery">Фотогалерея</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-badge">Вкусно • Сытно • По-мужски!</div>
+    <h1>Сочный шашлык и крафтовые мясные деликатесы</h1>
+    <p>Натуральные колбасы, домашние полуфабрикаты ручной лепки, тушёнка, копчёности и горячий шашлык на углях в Костанае.</p>
+    <a href="#catalog" class="btn-main">Перейти в каталог</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">О нашей кухне</h2>
