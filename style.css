@@ -313,3 +313,36 @@ footer {
   color: var(--text-muted);
 }
 
+/* Плавающая кнопка консультации WhatsApp */
+.wa-float-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #25D366;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 1500;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.wa-float-btn:hover {
+  background-color: #20bd5a;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .wa-float-btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
