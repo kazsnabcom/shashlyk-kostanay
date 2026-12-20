@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фотогалерея — Кәуап | Шашлык — Мужская кухня</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="gallery.html" class="active-page">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Фотогалерея</h2>
+  <p class="section-subtitle">Наша продукция с пылу с жару и из коптильни</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="photo1.jpg" alt="Шашлык" onerror="this.style.display='none'">
+      <div class="gallery-caption">Шашлык и гриль на углях</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo2.jpg" alt="Колбасы" onerror="this.style.display='none'">
+      <div class="gallery-caption">Крафтовые колбасы и купаты</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo3.jpg" alt="Полуфабрикаты" onerror="this.style.display='none'">
+      <div class="gallery-caption">Полуфабрикаты ручной лепки</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo4.jpg" alt="Копчёности" onerror="this.style.display='none'">
+      <div class="gallery-caption">Копчёные деликатесы и тушёнка</div>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button class="close-modal" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
+    <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
