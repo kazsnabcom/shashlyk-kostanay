@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>В наличии — Кәуап | Шашлык — Мужская кухня</title>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <style>
-    .stock-status {
+    .stock-badge {
       display: inline-block;
       background-color: rgba(37, 211, 102, 0.15);
       color: #25D366;
@@ -17,7 +17,7 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    .stock-loader {
+    .stock-status-box {
       text-align: center;
       padding: 40px 20px;
       color: var(--gold);
@@ -52,9 +52,9 @@
 
 <main class="container">
   <h2 class="section-title">Продукция в наличии</h2>
-  <p class="section-subtitle">Актуальные остатки на витрине в Костанае (обновляется автоматически из нашей базы)</p>
+  <p class="section-subtitle">Актуальные остатки на витрине в Костанае (обновляется автоматически)</p>
 
-  <div id="stock-loader" class="stock-loader">Загрузка актуальных остатков...</div>
+  <div id="stock-loader" class="stock-status-box">Загрузка актуальных остатков...</div>
   <div class="catalog-grid" id="stock-grid"></div>
 </main>
 
@@ -72,75 +72,85 @@
   </div>
 </div>
 
-<script src="data.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
 <script>
-  // Ссылка на файл остатков из вашей онлайн-программы на GitHub
-  var STOCK_DATA_URL = 'https://github.io';
+  // УКАЖИТЕ ЗДЕСЬ ИМЯ РЕПОЗИТОРИЯ ВАШЕЙ ПРОГРАММЫ И ФАЙЛА С ОСТАТКАМИ
+  var REPO_USER = 'kazvabcom';
+  var PROGRAM_REPO = 'название-репозитория-программы';
+  var FILE_NAME = 'stock.json';
 
-  function loadLiveStock() {
+  var rawHost = ['raw', 'githubusercontent', 'com'].join('.');
+  var DATA_URL = 'https://' + rawHost + '/' + REPO_USER + '/' + PROGRAM_REPO + '/main/' + FILE_NAME;
+
+  function renderStockItems(items) {
     var loader = document.getElementById('stock-loader');
     var grid = document.getElementById('stock-grid');
+    loader.style.display = 'none';
+    grid.innerHTML = '';
 
-    fetch(STOCK_DATA_URL + '?t=' + new Date().getTime())
-      .then(function(response) {
-        if (!response.ok) throw new Error('Файл не найден');
-        return response.json();
-      })
-      .then(function(items) {
-        loader.style.display = 'none';
-        grid.innerHTML = '';
+    var available = [];
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var qty = Number(item.qty || item.stock || item.count || item.amount || 0);
+      if (qty > 0) available.push(item);
+    }
 
-        // Фильтруем только товары, где остаток (qty или stock) больше 0
-        var available = items.filter(function(item) {
-          var count = Number(item.qty || item.stock || item.count || 0);
-          return count > 0;
-        });
+    if (available.length === 0) {
+      grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:var(--text-muted);">На данный момент готовых остатков на витрине нет — готовим под заказ!</p>';
+      return;
+    }
 
-        if (available.length === 0) {
-          grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">На данный момент готовых остатков на витрине нет — готовим под заказ!</p>';
-          return;
+    for (var j = 0; j < available.length; j++) {
+      var p = available[j];
+      var count = p.qty || p.stock || p.count || p.amount;
+      var unit = p.unit || 'шт.';
+      var title = p.title || p.name || 'Продукция';
+      var price = Number(p.price || 0);
+      var cat = p.category || p.catName || 'В наличии';
+      var desc = p.desc || 'Готово к самовывозу или быстрой доставке';
+      var itemId = p.id || (8000 + j);
+
+      if (window.PRODUCTS) {
+        var found = false;
+        for (var k = 0; k < window.PRODUCTS.length; k++) {
+          if (window.PRODUCTS[k].id === itemId) { found = true; break; }
         }
+        if (!found) {
+          window.PRODUCTS.push({ id: itemId, cat: 'stock', catName: cat, title: title, desc: desc, price: price });
+        }
+      }
 
-        available.forEach(function(p, idx) {
-          var count = p.qty || p.stock || p.count;
-          var unit = p.unit || 'шт.';
-          var title = p.title || p.name || 'Товар';
-          var price = Number(p.price || 0);
-          var cat = p.category || p.catName || 'В наличии';
-          var desc = p.desc || 'Готово к самовывозу или быстрой доставке';
-          var itemId = p.id || (9000 + idx);
-
-          // Добавляем товар в общий массив window.PRODUCTS, чтобы сработала кнопка "+ В корзину"
-          if (window.PRODUCTS) {
-            var exists = window.PRODUCTS.some(function(existing) { return existing.id === itemId; });
-            if (!exists) {
-              window.PRODUCTS.push({ id: itemId, cat: 'stock', catName: cat, title: title, desc: desc, price: price });
-            }
-          }
-
-          var card = document.createElement('div');
-          card.className = 'product-card';
-          card.innerHTML =
-            '<div>' +
-              '<div class="stock-status">✅ В наличии: ' + count + ' ' + unit + '</div>' +
-              '<div class="product-cat">' + cat + '</div>' +
-              '<div class="product-title">' + title + '</div>' +
-              '<div class="product-desc">' + desc + '</div>' +
-            '</div>' +
-            '<div class="product-footer">' +
-              '<div class="product-price">' + price + ' тг</div>' +
-              '<button class="add-btn" onclick="addToCart(' + itemId + ')">+ В корзину</button>' +
-            '</div>';
-          grid.appendChild(card);
-        });
-      })
-      .catch(function() {
-        loader.innerHTML = '⚠️ Не удалось загрузить остатки из программы. Проверьте ссылку <b>STOCK_DATA_URL</b> в файле <code>stock.html</code>.';
-      });
+      var card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML =
+        '<div>' +
+          '<div class="stock-badge">✅ В наличии: ' + count + ' ' + unit + '</div>' +
+          '<div class="product-cat">' + cat + '</div>' +
+          '<div class="product-title">' + title + '</div>' +
+          '<div class="product-desc">' + desc + '</div>' +
+        '</div>' +
+        '<div class="product-footer">' +
+          '<div class="product-price">' + price + ' тг</div>' +
+          '<button class="add-btn" onclick="addToCart(' + itemId + ')">+ В корзину</button>' +
+        '</div>';
+      grid.appendChild(card);
+    }
   }
 
-  loadLiveStock();
+  fetch(DATA_URL + '?t=' + new Date().getTime())
+    .then(function(res) {
+      if (!res.ok) throw new Error('Not found');
+      return res.json();
+    })
+    .then(function(data) {
+      var list = Array.isArray(data) ? data : (data.items || data.products || data.stock || []);
+      renderStockItems(list);
+    })
+    .catch(function() {
+      var loader = document.getElementById('stock-loader');
+      loader.innerHTML = 'Для подключения живых остатков укажите точное имя репозитория вашей программы в файле <code>stock.html</code>.';
+    });
 </script>
 </body>
 </html>
