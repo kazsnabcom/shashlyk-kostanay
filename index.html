@@ -13,7 +13,7 @@ h1,h2,h3,.brand-font{text-transform:uppercase;letter-spacing:1px;font-weight:800
 header{background-color:#14100e;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:1000;padding:12px 20px}
 .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
 .logo-box{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-img{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#000}
+.logo-img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#000}
 .logo-text{color:var(--gold);font-size:1.25rem;line-height:1.1}
 .logo-sub{display:block;font-size:.75rem;color:var(--text-light);letter-spacing:2px;font-weight:400}
 nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
@@ -44,8 +44,9 @@ section{max-width:1200px;margin:0 auto;padding:50px 20px}
 .add-btn{background-color:var(--bg-wood);color:var(--gold);border:1px solid var(--gold);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
 .add-btn:hover{background-color:var(--gold);color:#14100e}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.gallery-item{background-color:var(--bg-card);border:1px solid var(--border-craft);border-radius:10px;padding:30px 20px;text-align:center}
-.gallery-caption{font-weight:700;color:var(--gold);font-size:1.1rem}
+.gallery-item{background-color:var(--bg-card);border:1px solid var(--border-craft);border-radius:10px;overflow:hidden;position:relative;height:230px;display:flex;align-items:center;justify-content:center}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.85);padding:12px;font-weight:600;color:var(--gold);text-align:center}
 .contacts-box{background-color:var(--bg-card);border:2px solid var(--border-craft);border-radius:12px;padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
 .contact-item h3{color:var(--gold);margin-bottom:10px}
 .contact-link{display:inline-block;margin-top:10px;color:#fff;background-color:#25D366;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700}
@@ -60,95 +61,95 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--border-craft);c
 </style>
 </head>
 <body>
+
 <header>
-<div class="nav-container">
-<a href="#home" class="logo-box">
-<img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
-<div>
-<div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
-<span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
-</div>
-</a>
-<nav>
-<ul>
-<li><a href="#home">Главная</a></li>
-<li><a href="#about">О нас</a></li>
-<li><a href="#catalog">Каталог</a></li>
-<li><a href="#contacts">Контакты</a></li>
-</ul>
-</nav>
-<button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
-</div>
+  <div class="nav-container">
+    <a href="#home" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#gallery">Фотогалерея</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
 </header>
+
 <section id="home" class="hero">
-<div class="hero-badge">Вкусно • Сытно • По-мужски!</div>
-<h1>Сочный шашлык и крафтовые мясные деликатесы</h1>
-<p>Натуральные колбасы, домашние полуфабрикаты ручной лепки, тушёнка, копчёности и горячий шашлык на углях в Костанае.</p>
-<a href="#catalog" class="btn-main">Перейти в каталог</a>
+  <div class="hero-badge">Вкусно • Сытно • По-мужски!</div>
+  <h1>Сочный шашлык и крафтовые мясные деликатесы</h1>
+  <p>Натуральные колбасы, домашние полуфабрикаты ручной лепки, тушёнка, копчёности и горячий шашлык на углях в Костанае.</p>
+  <a href="#catalog" class="btn-main">Перейти в каталог</a>
 </section>
+
 <section id="about">
-<h2 class="section-title">О нашей кухне</h2>
-<p class="section-subtitle">Качество • Натуральность • Отличный вкус</p>
-<div class="about-grid">
-<div class="about-card">
-<h3>100% Натуральное мясо</h3>
-<p>Используем отборную говядину, конину, свинину, курицу и дичь (косуля). Никакой сои и искусственных усилителей вкуса.</p>
-</div>
-<div class="about-card">
-<h3>Ручная работа и крафт</h3>
-<p>Лепим манты и пельмени вручную, коптим деликатесы на натуральной щепе и готовим тушёнку по классическим рецептам.</p>
-</div>
-<div class="about-card">
-<h3>Услуги из вашего сырья</h3>
-<p>Принимаем заказы на изготовление варёных и полукопчёных колбас, купат и копчение из вашего мяса.</p>
-</div>
-</div>
+  <h2 class="section-title">О нашей кухне</h2>
+  <p class="section-subtitle">Качество • Натуральность • Отличный вкус</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>100% Натуральное мясо</h3>
+      <p>Используем отборную говядину, конину, свинину, курицу и дичь (косуля). Никакой сои и искусственных усилителей вкуса.</p>
+    </div>
+    <div class="about-card">
+      <h3>Ручная работа и крафт</h3>
+      <p>Лепим манты и пельмени вручную, коптим деликатесы на натуральной щепе и готовим тушёнку по классическим рецептам.</p>
+    </div>
+    <div class="about-card">
+      <h3>Услуги из вашего сырья</h3>
+      <p>Принимаем заказы на изготовление варёных и полукопчёных колбас, купат и копчение из вашего мяса.</p>
+    </div>
+  </div>
 </section>
+
 <section id="catalog">
-<h2 class="section-title">Каталог продукции</h2>
-<p class="section-subtitle">Выберите категорию, чтобы отфильтровать товары</p>
-<div class="filters">
-<button class="filter-btn active" onclick="filterProducts('all',this)">Все товары</button>
-<button class="filter-btn" onclick="filterProducts('shashlik',this)">Шашлык и сеты</button>
-<button class="filter-btn" onclick="filterProducts('sausage',this)">Колбасы и купаты</button>
-<button class="filter-btn" onclick="filterProducts('smoked',this)">Копчёности</button>
-<button class="filter-btn" onclick="filterProducts('semi',this)">Полуфабрикаты (1 кг)</button>
-<button class="filter-btn" onclick="filterProducts('stew',this)">Тушёнка</button>
-</div>
-<div class="catalog-grid" id="catalog-grid"></div>
+  <h2 class="section-title">Каталог продукции</h2>
+  <p class="section-subtitle">Выберите категорию, чтобы отфильтровать товары</p>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">Все товары</button>
+    <button class="filter-btn" onclick="filterProducts('shashlik',this)">Шашлык и сеты</button>
+    <button class="filter-btn" onclick="filterProducts('sausage',this)">Колбасы и купаты</button>
+    <button class="filter-btn" onclick="filterProducts('smoked',this)">Копчёности</button>
+    <button class="filter-btn" onclick="filterProducts('semi',this)">Полуфабрикаты (1 кг)</button>
+    <button class="filter-btn" onclick="filterProducts('stew',this)">Тушёнка</button>
+  </div>
+  <div class="catalog-grid" id="catalog-grid"></div>
 </section>
+
+<section id="gallery">
+  <h2 class="section-title">Фотогалерея</h2>
+  <p class="section-subtitle">Наша продукция с пылу с жару и из коптильни</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="photo1.jpg" alt="Шашлык на углях" onerror="this.style.display='none'">
+      <div class="gallery-caption">Шашлык и гриль на углях</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo2.jpg" alt="Крафтовые колбасы" onerror="this.style.display='none'">
+      <div class="gallery-caption">Крафтовые колбасы и купаты</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo3.jpg" alt="Полуфабрикаты" onerror="this.style.display='none'">
+      <div class="gallery-caption">Полуфабрикаты ручной лепки</div>
+    </div>
+    <div class="gallery-item">
+      <img src="photo4.jpg" alt="Копчёности и тушёнка" onerror="this.style.display='none'">
+      <div class="gallery-caption">Копчёные деликатесы и тушёнка</div>
+    </div>
+  </div>
+</section>
+
 <section id="contacts">
-<h2 class="section-title">Контакты и доставка</h2>
-<p class="section-subtitle">Доставка по г. Костанай и самовывоз</p>
-<div class="contacts-box">
-<div class="contact-item">
-<h3>📍 Наш адрес</h3>
-<p>г. Костанай, ул. Алтынсарина, 134<br>(здание «Дары леса», 2 этаж)</p>
-</div>
-<div class="contact-item">
-<h3>📞 Заказ в WhatsApp</h3>
-<p>+7 705 391 65 55</p>
-<a href="https://wa.me" target="_blank" class="contact-link">Написать в WhatsApp</a>
-</div>
-<div class="contact-item">
-<h3>📸 Мы в Instagram</h3>
-<p><strong>@shashlyk_kostanay</strong><br>Актуальные акции и новинки.</p>
-</div>
-</div>
-</section>
-<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
-<div class="modal" id="cart-modal">
-<div class="modal-content">
-<div class="modal-header">
-<h3>Ваш заказ</h3>
-<button class="close-modal" onclick="toggleCart()">×</button>
-</div>
-<div id="cart-items"></div>
-<div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
-<button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
-</div>
-</div>
-<script>
-const products=[
-{id:1,cat:'shashlik',catName:'Шашлык и сеты',title:'Сет «Классический» (на 4 персоны)',desc:'Свинина ребро/мякоть, куриное филе в беконе, голень/бедро, овощи и шампиньоны гриль, лепешка, соусы, лук',price:16000},
-{id:2,cat:'shashlik',catName:'Шашлык и сеты',title:'Сет «Куриный» (3-4 чел.)',desc:'Филе в беконе, бедрышки, голени, овощи и грибы на гриле, лепешка тандырная, соусы, лук',price:13000},
+  <h2 class="section-title">Контакты и доставка</h2>
+  <p class="section-subtitle">Доставка по г. Костанай и самовывоз</p>
+  <div class="contacts-box">
+    <div class="contact-item">
+      <h3>📍 Наш адрес</h3>
