@@ -1,66 +1,112 @@
-var products = [
-  // 1. Шашлык и сеты
-  {id:1, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Сет «Классический» (на 4 персоны)', desc:'Свинина короткое ребро (450 г), свинина мякоть (450 г), куриное филе в беконе (330 г), курица голень/бедро (450 г), овощи на гриле (400 г), шампиньоны на гриле (200 г), лепешка тандырная (1 шт.), соус красный/белый (200 г), лучок маринованный (150 г)', price:16000},
-  {id:2, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Сет «Куриный» (на 3-4 чел.)', desc:'Филе куриное в беконе (330 г), бедрышки (450 г), голени (450 г), овощи на гриле (450 г), шампиньоны на гриле (200 г), лепешка тандырная (1 шт.), соус красный/белый (200 г), лучок маринованный (150 г)', price:13000},
-  {id:3, hit:true, cat:'shashlik', catName:'Шашлык и сеты', title:'Шашлык Шея / свинина', desc:'Сочная свиная шея на углях, порция 450 г', price:3500},
-  {id:4, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Шашлык Ребро короткое / свинина', desc:'Свиные рёбрышки на мангале, порция 450 г', price:3000},
-  {id:5, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Шашлык Мякоть / свинина', desc:'Нежная свиная мякоть на углях, порция 450 г', price:3000},
-  {id:6, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Филе куриное в беконе', desc:'Сочное куриное филе в хрустящем беконе, порция 450 г', price:3000},
-  {id:7, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Курица (голень / бедро)', desc:'Аппетитная курочка на мангале, порция 450 г', price:2500},
-  {id:8, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Купаты баварские (свинина)', desc:'Сочные колбаски на углях, порция 450 г', price:3000},
-  {id:9, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Купаты говяжьи', desc:'Натуральные говяжьи купаты на мангале, порция 450 г', price:3500},
-  {id:10, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Детский сет', desc:'Хрустящие наггетсы и картофель фри', price:2000},
-  {id:11, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Наггетсы', desc:'Куриные наггетсы во фритюре, 8 шт.', price:1250},
-  {id:12, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Картофель Фри', desc:'Золотистый картофель фри, 200 г', price:750},
-  {id:13, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Сырные палочки', desc:'Хрустящие сырные палочки, 8 шт.', price:2000},
-  {id:14, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Овощи на гриле', desc:'Ассорти свежих овощей с дымком, 400 г', price:2000},
-  {id:15, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Грибочки на гриле', desc:'Ароматные шампиньоны на мангале, 200 г', price:1500},
-  {id:16, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Лепешка тандырная', desc:'Свежая горячая лепешка из тандыра, 1 шт.', price:400},
-  {id:17, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Соус красный / белый', desc:'Фирменный соус к шашлыку, 200 г', price:400},
-  {id:18, hit:false, cat:'shashlik', catName:'Шашлык и сеты', title:'Лучок маринованный', desc:'Хрустящий маринованный лук со специями, 150 г', price:200},
+var cart = new Array();
+try {
+  var saved = localStorage.getItem('shashlyk_cart');
+  if (saved) cart = JSON.parse(saved);
+} catch (e) {
+  cart = new Array();
+}
 
-  // 2. Колбасы и купаты (весовые за 1 кг)
-  {id:19, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Рубленная свинина', desc:'Натуральная крафтовая колбаса, цена за 1 кг', price:6000},
-  {id:20, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Балыковая свинина', desc:'Деликатесная балыковая колбаса, цена за 1 кг', price:6000},
-  {id:21, hit:true, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса рубленая конина', desc:'Отборная рубленая конина со специями, цена за 1 кг', price:10000},
-  {id:22, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Балыковая конина', desc:'Деликатесная балыковая из конины, цена за 1 кг', price:8000},
-  {id:23, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса рубленая говядина', desc:'Крупнорубленая говядина со специями, цена за 1 кг', price:9000},
-  {id:24, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Балыковая говядина', desc:'Деликатесная балыковая из говядины, цена за 1 кг', price:8000},
-  {id:25, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Краковская ГОСТ', desc:'Полукопчёная по классическому рецепту, цена за 1 кг', price:6000},
-  {id:26, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса рубленая курица с сыром', desc:'Нежное куриное мясо с сыром, цена за 1 кг', price:5500},
-  {id:27, hit:true, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса мраморная из конины и курицы', desc:'Сочетание конины и курицы, цена за 1 кг', price:7000},
-  {id:28, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса вареная Молочная', desc:'Классическая варёная колбаса, цена за 1 кг', price:5000},
-  {id:29, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса вареная Докторская ГОСТ', desc:'Нежная натуральная варёная колбаса, цена за 1 кг', price:4000},
-  {id:30, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса Дуэт (косуля / свинина)', desc:'Эксклюзивный вкус дичи и свинины, цена за 1 кг', price:6000},
-  {id:31, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Купаты баварские свинина', desc:'Для жарки на мангале или сковороде, цена за 1 кг', price:6000},
-  {id:32, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Купаты говядина', desc:'Натуральные говяжьи купаты, цена за 1 кг', price:7000},
-  {id:33, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Купаты косуля', desc:'Купаты из мяса дикой косули, цена за 1 кг', price:6000},
-  {id:34, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Сардельки свинина', desc:'Сочные натуральные сардельки, цена за 1 кг', price:6000},
-  {id:35, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Сардельки говядина', desc:'Натуральные говяжьи сардельки, цена за 1 кг', price:6000},
-  {id:36, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Сардельки косуля / говядина', desc:'Ароматные сардельки из дичи и говядины, цена за 1 кг', price:5000},
-  {id:37, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Сосиски молочные (курица / свинина)', desc:'Нежные молочные сосиски, цена за 1 кг', price:5000},
-  {id:38, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Сосиски Классические (свинина / курица)', desc:'Натуральные сосиски по классическому рецепту, цена за 1 кг', price:6000},
-  {id:39, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса заливная свинина', desc:'Натуральная заливная колбаса, цена за 1 кг', price:3800},
-  {id:40, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса заливная курица', desc:'Диетическая заливная колбаса, цена за 1 кг', price:4500},
-  {id:41, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса заливная говядина', desc:'Натуральная заливная из говядины, цена за 1 кг', price:4500},
-  {id:42, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса заливная конина', desc:'Заливная колбаса из конины, цена за 1 кг', price:4500},
-  {id:43, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Ветчина классическая (свинина)', desc:'Сочная ветчина из отборной свинины, цена за 1 кг', price:6000},
-  {id:44, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Хлебная ветчина (свинина)', desc:'Запечённая мясная ветчина, цена за 1 кг', price:6000},
-  {id:45, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Колбаса из вашего сырья (мясо на кости)', desc:'Услуга приготовления колбасы из вашего мяса, цена за 1 кг', price:3000},
-  {id:46, hit:true, cat:'sausage', catName:'Колбасы и купаты', title:'Пивчики Косуля', desc:'Сырокопчёные мясные снеки из косули, цена за 1 кг', price:12000},
-  {id:47, hit:false, cat:'sausage', catName:'Колбасы и купаты', title:'Пивчики Курица', desc:'Пикантные мясные снеки из курицы, цена за 1 кг', price:12000},
+function saveCart() {
+  localStorage.setItem('shashlyk_cart', JSON.stringify(cart));
+}
 
-  // 3. Копчёности (по прайсу на копчёную продукцию за 1 кг)
-  {id:48, hit:false, cat:'smoked', catName:'Копчёности', title:'Орех мясной (свинина)', desc:'Нежное копчёное мясо на натуральной щепе, цена за 1 кг', price:6000},
-  {id:49, hit:true, cat:'smoked', catName:'Копчёности', title:'Шейка свиная копчёная', desc:'Ароматный свиной деликатес, цена за 1 кг', price:7000},
-  {id:50, hit:false, cat:'smoked', catName:'Копчёности', title:'Слоенный мясной рулет', desc:'Натуральное копчение на щепе, цена за 1 кг', price:9000},
-  {id:51, hit:false, cat:'smoked', catName:'Копчёности', title:'Охотничьи колбаски', desc:'Пряные копчёные колбаски, цена за 1 кг', price:9000},
-  {id:52, hit:false, cat:'smoked', catName:'Копчёности', title:'Ребрышки копченые свиные', desc:'Свиные рёбрышки горячего копчения, цена за 1 кг', price:5500},
-  {id:53, hit:false, cat:'smoked', catName:'Копчёности', title:'Прослойка свиная копчёная', desc:'С прослойками мяса и сала, цена за 1 кг', price:5000},
+function renderProducts(filter, containerId) {
+  filter = filter || 'all';
+  var grid = document.getElementById(containerId || 'catalog-grid');
+  var list = window.PRODUCTS;
+  if (!grid || !list) return;
+  grid.innerHTML = '';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    if (filter === 'hits' && !p.hit) continue;
+    if (filter !== 'all' && filter !== 'hits' && p.cat !== filter) continue;
+    var card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = '<div><div class="product-cat">' + p.catName + '</div>' +
+      '<div class="product-title">' + p.title + '</div>' +
+      '<div class="product-desc">' + p.desc + '</div></div>' +
+      '<div class="product-footer"><div class="product-price">' + p.price + ' тг</div>' +
+      '<button class="add-btn" onclick="addToCart(' + p.id + ')">+ В корзину</button></div>';
+    grid.appendChild(card);
+  }
+}
 
-  // 4. Полуфабрикаты (домашние, ручной лепки, упаковка 1 кг)
-  {id:54, hit:true, cat:'semi', catName:'Полуфабрикаты (1 кг)', title:'Манты рубленые (говядина)', desc:'Домашние, ручной лепки, упаковка 1 кг', price:6000},
-  {id:55, hit:false, cat:'semi', catName:'Полуфабрикаты (1 кг)', title:'Манты смешанные (свинина / говядина)', desc:'Домашние, ручной лепки, упаковка 1 кг', price:6000},
-  {id:56, hit:false, cat:'semi', catName:'Полуфабрикаты (1 кг)', title:'Манты из говядины с картошкой', desc:'Домашние, ручной лепки, упаковка 1 кг', price:6000},
-  {id:57, hit:false, cat:'semi', catName:'Полуфабрикаты (1 кг)', title:'Пельмени из говядины', desc:'Ручная лепка, натуральный фарш, упаковка 1 кг', price:6000},
-  {id:58, hit:false, cat:'semi', catName:'Полуфабрикаты (1 кг)', title:'Пельмени смешанные (говядина / свинина)', desc:'Ручная лепка, натуральный фарш, упаковка 1 кг', price:6000},
+function filterProducts(cat, btn) {
+  var btns = document.querySelectorAll('.filter-btn');
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+  btn.classList.add('active');
+  renderProducts(cat, 'catalog-grid');
+}
+
+function addToCart(id) {
+  var list = window.PRODUCTS;
+  if (!list) return;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === id) {
+      var found = false;
+      for (var j = 0; j < cart.length; j++) {
+        if (cart[j].id === id) { cart[j].qty++; found = true; break; }
+      }
+      if (!found) { cart.push({id: list[i].id, title: list[i].title, price: list[i].price, qty: 1}); }
+      break;
+    }
+  }
+  saveCart();
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  var next = new Array();
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id !== id) next.push(cart[i]);
+  }
+  cart = next;
+  saveCart();
+  updateCartUI();
+}
+
+function updateCartUI() {
+  var countEl = document.getElementById('cart-count');
+  var itemsEl = document.getElementById('cart-items');
+  var totalEl = document.getElementById('cart-total');
+  var totalQty = 0, totalPrice = 0;
+  if (itemsEl) itemsEl.innerHTML = '';
+  if (cart.length === 0) {
+    if (itemsEl) itemsEl.innerHTML = '<p style="color:#b5a99a">Корзина пока пуста</p>';
+  } else {
+    for (var i = 0; i < cart.length; i++) {
+      var item = cart[i];
+      totalQty += item.qty;
+      totalPrice += item.price * item.qty;
+      if (itemsEl) {
+        itemsEl.innerHTML += '<div class="cart-item"><div><strong>' + item.title + '</strong><br><small style="color:#b5a99a">' + item.price + ' тг × ' + item.qty + '</small></div>' +
+          '<button onclick="removeFromCart(' + item.id + ')" style="background:none;border:none;color:#d9431e;cursor:pointer;font-weight:700">Удалить</button></div>';
+      }
+    }
+  }
+  if (countEl) countEl.innerText = totalQty;
+  if (totalEl) totalEl.innerText = totalPrice;
+}
+
+function toggleCart() {
+  var modal = document.getElementById('cart-modal');
+  if (modal) modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function sendWhatsAppOrder() {
+  if (cart.length === 0) { alert('Добавьте товары в корзину!'); return; }
+  var text = 'Здравствуйте! Хочу сделать заказ с сайта «Кәуап | Шашлык»:\n\n';
+  var total = 0;
+  for (var i = 0; i < cart.length; i++) {
+    var item = cart[i];
+    text += (i + 1) + '. ' + item.title + ' — ' + item.qty + ' шт. (' + (item.price * item.qty) + ' тг)\n';
+    total += item.price * item.qty;
+  }
+  text += '\nИтого: ' + total + ' тг';
+  var url = 'https://whatsapp.com' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+renderProducts('all', 'catalog-grid');
+renderProducts('hits', 'hits-grid');
+updateCartUI();
