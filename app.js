@@ -106,10 +106,9 @@ function sendWhatsAppOrder() {
     total += item.price * item.qty;
   }
   text += '\nИтого: ' + total + ' тг';
-  var p1 = '7705';
-  var p2 = '3916555';
-  var base = 'https://whatsapp.com';
-  var fullLink = base + p1 + p2 + '&text=' + encodeURIComponent(text);
+  var host = 'https://' + 'https://whatsapp.com' + '/send?phone=';
+  var phone = '7705' + '3916555';
+  var fullLink = host + phone + '&text=' + encodeURIComponent(text);
   window.location.href = fullLink;
 }
 
