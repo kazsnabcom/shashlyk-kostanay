@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Главная — Кәуап | Шашлык — Мужская кухня</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
   <style>
     .hero-carousel {
       position: relative;
@@ -42,6 +42,7 @@
       font-size: 0.9rem;
       margin-bottom: 16px;
       letter-spacing: 1px;
+      text-transform: uppercase;
     }
     .carousel-slide h1, .carousel-slide h2 {
       font-size: 2.7rem;
@@ -136,32 +137,44 @@
 
 <main>
   <section class="hero-carousel" id="hero-carousel">
+    <!-- Слайд 1: Шашлык и сеты -->
     <div class="carousel-slide active" style="background-image: linear-gradient(rgba(15,11,9,0.68), rgba(20,16,14,0.85)), url('slide1.jpg');">
       <div class="hero-badge">Вкусно • Сытно • По-мужски!</div>
-      <h1>Сочный шашлык и крафтовые мясные деликатесы</h1>
-      <p>Натуральные колбасы, домашние полуфабрикаты ручной лепки, тушёнка, копчёности и горячий шашлык на углях в Костанае.</p>
-      <a href="catalog.html" class="btn-main">Перейти в каталог</a>
+      <h1>Шашлык и сеты на углях</h1>
+      <p>Сочная свиная шея, рёбрышки, куриное филе в беконе, овощи на гриле и большие мясные сеты для компании в Костанае.</p>
+      <a href="catalog.html" class="btn-main">Выбрать шашлык</a>
     </div>
 
+    <!-- Слайд 2: Колбасы и купаты -->
     <div class="carousel-slide" style="background-image: linear-gradient(rgba(15,11,9,0.68), rgba(20,16,14,0.85)), url('slide2.jpg');">
       <div class="hero-badge">100% Натуральное мясо</div>
-      <h2>Крафтовые колбасы, купаты и пивчики</h2>
-      <p>Рубленая конина, говядина, Краковская и Докторская по ГОСТу, а также изготовление колбас из вашего сырья.</p>
-      <a href="catalog.html" class="btn-main">Выбрать колбасы</a>
+      <h2>Колбасы и купаты</h2>
+      <p>Рубленая и балыковая конина, говядина, Краковская и Докторская по ГОСТу, пивчики и изготовление колбас из вашего сырья.</p>
+      <a href="catalog.html" class="btn-main">Перейти к колбасам</a>
     </div>
 
+    <!-- Слайд 3: Копчёности -->
     <div class="carousel-slide" style="background-image: linear-gradient(rgba(15,11,9,0.68), rgba(20,16,14,0.85)), url('slide3.jpg');">
-      <div class="hero-badge">Ручная лепка</div>
-      <h2>Домашние полуфабрикаты (1 кг)</h2>
-      <p>Сочные манты, пельмени, «Кроха», голубцы, фаршированный перец и котлеты из отборного мяса.</p>
-      <a href="catalog.html" class="btn-main">Смотреть полуфабрикаты</a>
+      <div class="hero-badge">Натуральная щепа</div>
+      <h2>Копчёности</h2>
+      <p>Ароматная свиная шейка, мясной орех, слоёный рулет, охотничьи колбаски и рёбрышки горячего копчения.</p>
+      <a href="catalog.html" class="btn-main">Смотреть копчёности</a>
     </div>
 
+    <!-- Слайд 4: Полуфабрикаты (1 кг) -->
     <div class="carousel-slide" style="background-image: linear-gradient(rgba(15,11,9,0.68), rgba(20,16,14,0.85)), url('slide4.jpg');">
-      <div class="hero-badge">Натуральное копчение</div>
-      <h2>Копчёности на щепе и домашняя тушёнка</h2>
-      <p>Шейка, мясной рулет, охотничьи колбаски и крупнокусковая тушёнка из конины, говядины и свинины.</p>
-      <a href="catalog.html" class="btn-main">Перейти к деликатесам</a>
+      <div class="hero-badge">Ручная лепка</div>
+      <h2>Полуфабрикаты (1 кг)</h2>
+      <p>Домашние манты, пельмени, «Кроха», голубцы, фаршированный перец и котлеты из отборного фарша.</p>
+      <a href="catalog.html" class="btn-main">Выбрать полуфабрикаты</a>
+    </div>
+
+    <!-- Слайд 5: Тушёнка -->
+    <div class="carousel-slide" style="background-image: linear-gradient(rgba(15,11,9,0.68), rgba(20,16,14,0.85)), url('slide5.jpg');">
+      <div class="hero-badge">Крупнокусковая • В стекле</div>
+      <h2>Домашняя тушёнка</h2>
+      <p>Натуральная тушёнка из конины, говядины, свинины и фрикадельки в томатном соусе по классическим рецептам.</p>
+      <a href="catalog.html" class="btn-main">Перейти к тушёнке</a>
     </div>
 
     <button class="carousel-arrow carousel-prev" onclick="moveSlide(-1)" aria-label="Назад">&#10094;</button>
@@ -172,6 +185,7 @@
       <button class="carousel-dot" onclick="goToSlide(1)"></button>
       <button class="carousel-dot" onclick="goToSlide(2)"></button>
       <button class="carousel-dot" onclick="goToSlide(3)"></button>
+      <button class="carousel-dot" onclick="goToSlide(4)"></button>
     </div>
   </section>
 
@@ -199,8 +213,8 @@
   </div>
 </div>
 
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=11"></script>
+<script src="app.js?v=11"></script>
 <script>
   var currentSlide = 0;
   var slides = document.querySelectorAll('.carousel-slide');
