@@ -1,7 +1,4 @@
-var currentLang = localStorage.getItem('shashlyk_lang') || 'ru';
-var currentFilter = 'all';
 var cart = new Array();
-
 try {
   var saved = localStorage.getItem('shashlyk_cart');
   if (saved) cart = JSON.parse(saved);
@@ -25,84 +22,9 @@ function initFloatingWhatsApp() {
   a.id = 'wa-float-btn';
   a.className = 'wa-float-btn';
   a.target = '_blank';
-  var msg = currentLang === 'kk' ? 'Сәлеметсіз бе! Кеңес керек еді.' : 'Здравствуйте! Нужна консультация по продукции «Кәуап | Шашлык».';
-  a.href = getWaLink(msg);
-  a.textContent = currentLang === 'kk' ? '💬 WhatsApp кеңес алу' : '💬 Консультация WhatsApp';
+  a.href = getWaLink('Здравствуйте! Нужна консультация по продукции «Кәуап | Шашлык».');
+  a.textContent = '💬 Консультация WhatsApp';
   document.body.appendChild(a);
-}
-
-function initLangSwitcher() {
-  var nav = document.querySelector('.nav-container');
-  var cartBtn = document.querySelector('.cart-btn');
-  if (!nav || !cartBtn || document.getElementById('lang-switch-box')) return;
-
-  var box = document.createElement('div');
-  box.id = 'lang-switch-box';
-  box.className = 'lang-switch';
-
-  var btnKk = document.createElement('button');
-  btnKk.type = 'button';
-  btnKk.className = 'lang-btn' + (currentLang === 'kk' ? ' active' : '');
-  btnKk.textContent = 'ҚАЗ';
-  btnKk.onclick = function() { setLang('kk'); };
-
-  var btnRu = document.createElement('button');
-  btnRu.type = 'button';
-  btnRu.className = 'lang-btn' + (currentLang === 'ru' ? ' active' : '');
-  btnRu.textContent = 'РУС';
-  btnRu.onclick = function() { setLang('ru'); };
-
-  box.appendChild(btnKk);
-  box.appendChild(btnRu);
-
-  var wrap = document.createElement('div');
-  wrap.className = 'header-actions';
-  nav.insertBefore(wrap, cartBtn);
-  wrap.appendChild(box);
-  wrap.appendChild(cartBtn);
-}
-
-function setLang(lang) {
-  currentLang = lang;
-  localStorage.setItem('shashlyk_lang', lang);
-  var btns = document.querySelectorAll('.lang-btn');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.remove('active');
-    if ((lang === 'kk' && btns[i].textContent === 'ҚАЗ') || (lang === 'ru' && btns[i].textContent === 'РУС')) {
-      btns[i].classList.add('active');
-    }
-  }
-  applyLang();
-  renderProducts(currentFilter, 'catalog-grid');
-  renderProducts('hits', 'hits-grid');
-  updateCartUI();
-}
-
-function applyLang() {
-  var kk = currentLang === 'kk';
-  var sub = document.querySelector('.logo-sub');
-  if (sub) sub.textContent = kk ? 'ЕРЛЕР АСХАНАСЫ' : 'МУЖСКАЯ КУХНЯ';
-
-  var links = document.querySelectorAll('nav a');
-  for (var i = 0; i < links.length; i++) {
-    var h = links[i].getAttribute('href');
-    if (h === 'index.html') links[i].textContent = kk ? 'Басты бет' : 'Главная';
-    if (h === 'about.html') links[i].textContent = kk ? 'Біз туралы' : 'О нас';
-    if (h === 'catalog.html') links[i].textContent = 'Каталог';
-    if (h === 'stock.html') links[i].textContent = kk ? 'Қолда бар' : 'В наличии';
-    if (h === 'gallery.html') links[i].textContent = 'Фотогалерея';
-    if (h === 'contacts.html') links[i].textContent = kk ? 'Байланыс' : 'Контакты';
-  }
-
-  var fl = document.getElementById('wa-float-btn');
-  if (fl) {
-    var msg = kk ? 'Сәлеметсіз бе! Кеңес керек еді.' : 'Здравствуйте! Нужна консультация по продукции «Кәуап | Шашлык».';
-    fl.href = getWaLink(msg);
-    fl.textContent = kk ? '💬 WhatsApp кеңес алу' : '💬 Консультация WhatsApp';
-  }
-
-  var waBtn = document.querySelector('.whatsapp-order-btn');
-  if (waBtn) waBtn.textContent = kk ? 'WhatsApp арқылы тапсырыс беру' : 'Оформить заказ в WhatsApp';
 }
 
 function initOrderForm() {
@@ -139,7 +61,6 @@ function initOrderForm() {
 
 function renderProducts(filter, containerId) {
   filter = filter || 'all';
-  if (containerId !== 'hits-grid') currentFilter = filter;
   var grid = document.getElementById(containerId || 'catalog-grid');
   var list = window.PRODUCTS;
   if (!grid || !list) return;
@@ -154,41 +75,41 @@ function renderProducts(filter, containerId) {
     card.className = 'product-card';
 
     var top = document.createElement('div');
-    var catDiv = document.createElement('div');
-    catDiv.className = 'product-cat';
-    catDiv.textContent = p.catName;
+    var cDiv = document.createElement('div');
+    cDiv.className = 'product-cat';
+    cDiv.textContent = p.catName;
 
-    var titleDiv = document.createElement('div');
-    titleDiv.className = 'product-title';
-    titleDiv.textContent = p.title;
+    var tDiv = document.createElement('div');
+    tDiv.className = 'product-title';
+    tDiv.textContent = p.title;
 
-    var descDiv = document.createElement('div');
-    descDiv.className = 'product-desc';
-    descDiv.textContent = p.desc;
+    var dDiv = document.createElement('div');
+    dDiv.className = 'product-desc';
+    dDiv.textContent = p.desc;
 
-    top.appendChild(catDiv);
-    top.appendChild(titleDiv);
-    top.appendChild(descDiv);
+    top.appendChild(cDiv);
+    top.appendChild(tDiv);
+    top.appendChild(dDiv);
 
-    var footer = document.createElement('div');
-    footer.className = 'product-footer';
+    var ft = document.createElement('div');
+    ft.className = 'product-footer';
 
-    var priceDiv = document.createElement('div');
-    priceDiv.className = 'product-price';
-    priceDiv.textContent = p.price + ' тг';
+    var pDiv = document.createElement('div');
+    pDiv.className = 'product-price';
+    pDiv.textContent = p.price + ' тг';
 
-    var addBtn = document.createElement('button');
-    addBtn.className = 'add-btn';
-    addBtn.textContent = currentLang === 'kk' ? '+ Себетке' : '+ В корзину';
-    addBtn.setAttribute('data-id', p.id);
-    addBtn.onclick = function() {
+    var btn = document.createElement('button');
+    btn.className = 'add-btn';
+    btn.textContent = '+ В корзину';
+    btn.setAttribute('data-id', p.id);
+    btn.onclick = function() {
       addToCart(Number(this.getAttribute('data-id')));
     };
 
-    footer.appendChild(priceDiv);
-    footer.appendChild(addBtn);
+    ft.appendChild(pDiv);
+    ft.appendChild(btn);
     card.appendChild(top);
-    card.appendChild(footer);
+    card.appendChild(ft);
     grid.appendChild(card);
   }
 }
@@ -235,10 +156,10 @@ function updateCartUI() {
   if (itemsEl) itemsEl.innerHTML = '';
   if (cart.length === 0) {
     if (itemsEl) {
-      var emptyP = document.createElement('p');
-      emptyP.style.color = '#b5a99a';
-      emptyP.textContent = currentLang === 'kk' ? 'Себет әзірге бос' : 'Корзина пока пуста';
-      itemsEl.appendChild(emptyP);
+      var ep = document.createElement('p');
+      ep.style.color = '#b5a99a';
+      ep.textContent = 'Корзина пока пуста';
+      itemsEl.appendChild(ep);
     }
   } else {
     for (var i = 0; i < cart.length; i++) {
@@ -252,34 +173,30 @@ function updateCartUI() {
         var info = document.createElement('div');
         var st = document.createElement('strong');
         st.textContent = item.title;
-        var br = document.createElement('br');
         var sm = document.createElement('small');
         sm.style.color = '#b5a99a';
         sm.textContent = item.price + ' тг × ' + item.qty;
         info.appendChild(st);
-        info.appendChild(br);
+        info.appendChild(document.createElement('br'));
         info.appendChild(sm);
 
-        var delBtn = document.createElement('button');
-        delBtn.textContent = currentLang === 'kk' ? 'Жою' : 'Удалить';
-        delBtn.style.cssText = 'background:none;border:none;color:#d9431e;cursor:pointer;font-weight:700';
-        delBtn.setAttribute('data-id', item.id);
-        delBtn.onclick = function() {
+        var db = document.createElement('button');
+        db.textContent = 'Удалить';
+        db.style.cssText = 'background:none;border:none;color:#d9431e;cursor:pointer;font-weight:700';
+        db.setAttribute('data-id', item.id);
+        db.onclick = function() {
           removeFromCart(Number(this.getAttribute('data-id')));
         };
 
         row.appendChild(info);
-        row.appendChild(delBtn);
+        row.appendChild(db);
         itemsEl.appendChild(row);
       }
     }
   }
 
-  var cartBtn = document.querySelector('.cart-btn');
-  if (cartBtn) {
-    var label = currentLang === 'kk' ? 'Себет' : 'Корзина';
-    cartBtn.textContent = '🛒 ' + label + ' (' + totalQty + ')';
-  }
+  var cb = document.querySelector('.cart-btn');
+  if (cb) cb.textContent = '🛒 Корзина (' + totalQty + ')';
   if (totalEl) totalEl.textContent = totalPrice;
 }
 
@@ -297,5 +214,40 @@ function sendWhatsAppOrder() {
     return;
   }
 
-  var nameEl = document.getElementById('cust-name');
-  var phoneEl = document.getElementById('cust-phone');
+  var nEl = document.getElementById('cust-name');
+  var pEl = document.getElementById('cust-phone');
+  var aEl = document.getElementById('cust-address');
+  var cEl = document.getElementById('cust-comment');
+
+  var cName = nEl ? nEl.value.trim() : '';
+  var cPhone = pEl ? pEl.value.trim() : '';
+  var cAddr = aEl ? aEl.value.trim() : '';
+  var cComm = cEl ? cEl.value.trim() : '';
+
+  if (!cName) { alert('Пожалуйста, укажите ваше имя!'); if (nEl) nEl.focus(); return; }
+  if (!cPhone) { alert('Пожалуйста, укажите ваш мобильный телефон!'); if (pEl) pEl.focus(); return; }
+  if (!cAddr) { alert('Пожалуйста, укажите адрес доставки!'); if (aEl) aEl.focus(); return; }
+
+  var text = 'Здравствуйте! Новый заказ с сайта «Кәуап | Шашлык»:\n\n';
+  text += '👤 Имя: ' + cName + '\n';
+  text += '📞 Телефон: ' + cPhone + '\n';
+  text += '📍 Адрес доставки: ' + cAddr + '\n';
+  if (cComm) text += '💬 Комментарий: ' + cComm + '\n';
+  text += '\n🛒 Состав заказа:\n';
+
+  var total = 0;
+  for (var i = 0; i < cart.length; i++) {
+    var it = cart[i];
+    text += (i + 1) + '. ' + it.title + ' — ' + it.qty + ' шт. (' + (it.price * it.qty) + ' тг)\n';
+    total += it.price * it.qty;
+  }
+  text += '\n💰 Итого: ' + total + ' тг';
+
+  window.location.assign(getWaLink(text));
+}
+
+initFloatingWhatsApp();
+initOrderForm();
+renderProducts('all', 'catalog-grid');
+renderProducts('hits', 'hits-grid');
+updateCartUI();
