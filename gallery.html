@@ -4,7 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Фотогалерея — Кәуап | Шашлык — Мужская кухня</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=15">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+    .gallery-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-craft);
+      border-top: 4px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      height: 260px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(15, 11, 9, 0.95));
+      padding: 25px 15px 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.05rem;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
@@ -22,6 +59,7 @@
         <li><a href="index.html">Главная</a></li>
         <li><a href="about.html">О нас</a></li>
         <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="stock.html">В наличии</a></li>
         <li><a href="gallery.html" class="active-page">Фотогалерея</a></li>
         <li><a href="contacts.html">Контакты</a></li>
       </ul>
@@ -36,25 +74,29 @@
 
   <div class="gallery-grid">
     <div class="gallery-item">
-      <img src="photo1.jpg" alt="Шашлык" onerror="this.style.display='none'">
-      <div class="gallery-caption">Шашлык и гриль на углях</div>
+      <img src="slide1.jpeg" alt="Шашлык и сеты на углях">
+      <div class="gallery-caption">Шашлык и сеты на углях</div>
     </div>
     <div class="gallery-item">
-      <img src="photo2.jpg" alt="Колбасы" onerror="this.style.display='none'">
+      <img src="slide2.jpeg" alt="Крафтовые колбасы и купаты">
       <div class="gallery-caption">Крафтовые колбасы и купаты</div>
     </div>
     <div class="gallery-item">
-      <img src="photo3.jpg" alt="Полуфабрикаты" onerror="this.style.display='none'">
+      <img src="slide3.jpeg" alt="Копчёности на натуральной щепе">
+      <div class="gallery-caption">Копчёности на натуральной щепе</div>
+    </div>
+    <div class="gallery-item">
+      <img src="slide4.jpeg" alt="Полуфабрикаты ручной лепки">
       <div class="gallery-caption">Полуфабрикаты ручной лепки</div>
     </div>
     <div class="gallery-item">
-      <img src="photo4.jpg" alt="Копчёности" onerror="this.style.display='none'">
-      <div class="gallery-caption">Копчёные деликатесы и тушёнка</div>
+      <img src="slide5.jpeg" alt="Домашняя тушёнка">
+      <div class="gallery-caption">Домашняя тушёнка</div>
     </div>
   </div>
 </main>
 
-<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай.</footer>
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай. Ежедневно с 10:00 до 22:00.</footer>
 
 <div class="modal" id="cart-modal">
   <div class="modal-content">
@@ -68,6 +110,7 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="data.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
