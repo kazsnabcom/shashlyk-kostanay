@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Главная — Кәуап | Шашлык — Мужская кухня</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
   <style>
     .hero-carousel {
       position: relative;
@@ -28,10 +28,7 @@
       padding: 20px 60px;
       pointer-events: none;
     }
-    .carousel-slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .carousel-slide.active { opacity: 1; pointer-events: auto; }
     .carousel-slide .hero-badge {
       display: inline-block;
       background-color: var(--fire);
@@ -76,10 +73,7 @@
       align-items: center;
       justify-content: center;
     }
-    .carousel-arrow:hover {
-      background: var(--gold);
-      color: #14100e;
-    }
+    .carousel-arrow:hover { background: var(--gold); color: #14100e; }
     .carousel-prev { left: 18px; }
     .carousel-next { right: 18px; }
     .carousel-dots {
@@ -99,10 +93,7 @@
       border: none;
       cursor: pointer;
     }
-    .carousel-dot.active {
-      background: var(--gold);
-      transform: scale(1.2);
-    }
+    .carousel-dot.active { background: var(--gold); transform: scale(1.2); }
     @media (max-width: 768px) {
       .hero-carousel { height: 460px; }
       .carousel-slide { padding: 20px 45px; }
@@ -127,6 +118,7 @@
         <li><a href="index.html" class="active-page">Главная</a></li>
         <li><a href="about.html">О нас</a></li>
         <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="stock.html">В наличии</a></li>
         <li><a href="gallery.html">Фотогалерея</a></li>
         <li><a href="contacts.html">Контакты</a></li>
       </ul>
@@ -208,8 +200,8 @@
   </div>
 </div>
 
-<script src="data.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
 <script>
   var currentSlide = 0;
   var slides = document.querySelectorAll('.carousel-slide');
@@ -226,17 +218,9 @@
     if (dots[currentSlide]) dots[currentSlide].classList.add('active');
   }
 
-  function moveSlide(step) {
-    showSlide(currentSlide + step);
-  }
-
-  function goToSlide(index) {
-    showSlide(index);
-  }
-
-  setInterval(function() {
-    moveSlide(1);
-  }, 5000);
+  function moveSlide(step) { showSlide(currentSlide + step); }
+  function goToSlide(index) { showSlide(index); }
+  setInterval(function() { moveSlide(1); }, 5000);
 </script>
 </body>
 </html>
