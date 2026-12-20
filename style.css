@@ -283,4 +283,33 @@ footer {
 
 @media (max-width: 768px) {
   .hero h1 { font-size: 1.9rem; }
+}/* Поля оформления заказа в корзине */
+.order-form {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-craft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
+
+.order-input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-craft);
+  border-radius: 6px;
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.order-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.order-input::placeholder {
+  color: var(--text-muted);
+}
+
