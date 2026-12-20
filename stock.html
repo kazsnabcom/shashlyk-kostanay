@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>В наличии — Кәуап | Шашлык — Мужская кухня</title>
+  <link rel="stylesheet" href="style.css?v=13">
+  <style>
+    .stock-status {
+      display: inline-block;
+      background-color: rgba(37, 211, 102, 0.15);
+      color: #25D366;
+      border: 1px solid #25D366;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stock-loader {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo-box">
+      <img src="logo.png" alt="Логотип" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <div class="logo-text brand-font">КӘУАП | ШАШЛЫК</div>
+        <span class="logo-sub">МУЖСКАЯ КУХНЯ</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="stock.html" class="active-page">В наличии</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Корзина (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Продукция в наличии</h2>
+  <p class="section-subtitle">Актуальные остатки на витрине в Костанае (обновляется автоматически из нашей базы)</p>
+
+  <div id="stock-loader" class="stock-loader">Загрузка актуальных остатков...</div>
+  <div class="catalog-grid" id="stock-grid"></div>
+</main>
+
+<footer>© 2026 «Кәуап | Шашлык — Мужская кухня». г. Костанай. Ежедневно с 10:00 до 22:00.</footer>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button class="close-modal" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:15px;font-size:1.2rem;font-weight:700;text-align:right">Итого: <span id="cart-total" style="color:var(--gold)">0</span> тг</div>
+    <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">Оформить заказ в WhatsApp</button>
+  </div>
+</div>
+
+<script src="data.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script>
+  // Ссылка на файл остатков из вашей онлайн-программы на GitHub
+  var STOCK_DATA_URL = 'https://github.io';
+
+  function loadLiveStock() {
+    var loader = document.getElementById('stock-loader');
+    var grid = document.getElementById('stock-grid');
+
+    fetch(STOCK_DATA_URL + '?t=' + new Date().getTime())
+      .then(function(response) {
+        if (!response.ok) throw new Error('Файл не найден');
+        return response.json();
+      })
+      .then(function(items) {
+        loader.style.display = 'none';
+        grid.innerHTML = '';
+
+        // Фильтруем только товары, где остаток (qty или stock) больше 0
+        var available = items.filter(function(item) {
+          var count = Number(item.qty || item.stock || item.count || 0);
+          return count > 0;
+        });
+
+        if (available.length === 0) {
+          grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">На данный момент готовых остатков на витрине нет — готовим под заказ!</p>';
+          return;
+        }
+
+        available.forEach(function(p, idx) {
+          var count = p.qty || p.stock || p.count;
+          var unit = p.unit || 'шт.';
+          var title = p.title || p.name || 'Товар';
+          var price = Number(p.price || 0);
+          var cat = p.category || p.catName || 'В наличии';
+          var desc = p.desc || 'Готово к самовывозу или быстрой доставке';
+          var itemId = p.id || (9000 + idx);
+
+          // Добавляем товар в общий массив window.PRODUCTS, чтобы сработала кнопка "+ В корзину"
+          if (window.PRODUCTS) {
+            var exists = window.PRODUCTS.some(function(existing) { return existing.id === itemId; });
+            if (!exists) {
+              window.PRODUCTS.push({ id: itemId, cat: 'stock', catName: cat, title: title, desc: desc, price: price });
+            }
+          }
+
+          var card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML =
+            '<div>' +
+              '<div class="stock-status">✅ В наличии: ' + count + ' ' + unit + '</div>' +
+              '<div class="product-cat">' + cat + '</div>' +
+              '<div class="product-title">' + title + '</div>' +
+              '<div class="product-desc">' + desc + '</div>' +
+            '</div>' +
+            '<div class="product-footer">' +
+              '<div class="product-price">' + price + ' тг</div>' +
+              '<button class="add-btn" onclick="addToCart(' + itemId + ')">+ В корзину</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      })
+      .catch(function() {
+        loader.innerHTML = '⚠️ Не удалось загрузить остатки из программы. Проверьте ссылку <b>STOCK_DATA_URL</b> в файле <code>stock.html</code>.';
+      });
+  }
+
+  loadLiveStock();
+</script>
+</body>
+</html>
