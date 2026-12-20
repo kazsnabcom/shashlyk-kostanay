@@ -134,9 +134,9 @@ function sendWhatsAppOrder() {
     total += item.price * item.qty;
   }
   text += '\nИтого: ' + total + ' тг';
-  var phone = '77053916555';
-  window.open('https://whatsapp.com' + phone + '&text=' + encodeURIComponent(text), '_blank');
+  window.open('https://wa.me' + encodeURIComponent(text), '_blank');
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-  if (document.getElementById('catalog-grid')) renderProducts('all', 'catalog-grid');
+renderProducts('all', 'catalog-grid');
+renderProducts('hits', 'hits-grid');
+updateCartUI();
