@@ -94,7 +94,10 @@ function toggleCart() {
 }
 
 function sendWhatsAppOrder() {
-  if (cart.length === 0) { alert('Добавьте товары в корзину!'); return; }
+  if (cart.length === 0) {
+    alert('Добавьте товары в корзину!');
+    return;
+  }
   var text = 'Здравствуйте! Хочу сделать заказ с сайта «Кәуап | Шашлык»:\n\n';
   var total = 0;
   for (var i = 0; i < cart.length; i++) {
@@ -103,8 +106,8 @@ function sendWhatsAppOrder() {
     total += item.price * item.qty;
   }
   text += '\nИтого: ' + total + ' тг';
-  var url = 'https://whatsapp.com' + encodeURIComponent(text);
-  window.open(url, '_blank');
+  var whatsappUrl = 'https://wa.me' + encodeURIComponent(text);
+  window.location.href = whatsappUrl;
 }
 
 renderProducts('all', 'catalog-grid');
